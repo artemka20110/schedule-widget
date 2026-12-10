@@ -10,7 +10,9 @@ class Ui(
     val sub: String,
     val next: String,
     val nextAtMillis: Long
-)
+) {
+    var tomorrow: String = ""
+}
 
 object Schedule {
 
@@ -103,6 +105,28 @@ object Schedule {
     }
 
     fun compute(now: Calendar): Ui {
+        val ui = computeMain(now)
+        ui.tomorrow = nextDayText(now)
+        return ui
+    }
+
+    private val DAY_SHORT = arrayOf("", "Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб")
+
+    // Список предметів наступного навчального дня (без часу і кабінетів)
+    private fun nextDayText(now: Calendar): String {
+        val dow = now.get(Calendar.DAY_OF_WEEK)
+        for (d in 1..7) {
+            val dd = (dow - 1 + d) % 7 + 1
+            val ls = lessonsFor(dd)
+            if (ls.isNotEmpty()) {
+                val label = if (d == 1) "Завтра" else DAY_SHORT[dd]
+                return label + ":\n" + ls.joinToString("\n") { "${it.num}. ${it.name}" }
+            }
+        }
+        return ""
+    }
+
+    private fun computeMain(now: Calendar): Ui {
         val b = bells()
         val dow = now.get(Calendar.DAY_OF_WEEK)
         val min = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE)

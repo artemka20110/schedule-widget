@@ -52,6 +52,7 @@ class ScheduleWidget : AppWidgetProvider() {
             rv.setTextViewText(R.id.main, ui.main)
             rv.setTextViewText(R.id.sub, ui.sub)
             rv.setTextViewText(R.id.next, ui.next)
+            rv.setTextViewText(R.id.tmr, ui.tomorrow)
             rv.setViewVisibility(R.id.sub, if (ui.sub.isEmpty()) View.GONE else View.VISIBLE)
             rv.setViewVisibility(R.id.next, if (ui.next.isEmpty()) View.GONE else View.VISIBLE)
             rv.setOnClickPendingIntent(R.id.root, pi)
